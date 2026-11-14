@@ -15,7 +15,7 @@ Available as a NuGet global tool (`JiraCli-Mcp`) and as self-contained binaries 
 - **Installation**: [INSTALLATION.md](INSTALLATION.md)
 - **Configuration**: [CONFIGURATION.md](CONFIGURATION.md)
 - **MCP Setup**: [MCP-SETUP.md](MCP-SETUP.md)
-- **MCP Services**: [SERVICES.md](SERVICES.md) — 30 core MCP tools documented
+- **MCP Services**: [SERVICES.md](SERVICES.md) — 30 core MCP tools documented (69 in total, see COMMANDS.md)
 - **Troubleshooting**: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 - **Documentation Manifest**: [MANIFEST.md](MANIFEST.md)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)

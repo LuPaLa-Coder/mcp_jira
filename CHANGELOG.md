@@ -7,6 +7,12 @@ All notable changes to the documentation suite are recorded here.
 
 ---
 
+## [1.3.1] - 2026-11-14
+
+### Changed
+- Documentation aligned with the NuGet package `JiraCli-Mcp` 1.0.8: new README, `COMMANDS.md` added, tool count corrected to 69, command-name note in `MCP-SETUP.md`.
+- Binaries rebuilt and published as release v1.3.1.
+
 ## [1.3.0] - 2026-10-26
 
 ### Added

@@ -23,6 +23,10 @@ Claude: (uses create_issue tool)
 
 ---
 
+> **Command name**: the examples use `jira`, the name of the standalone binary. If you installed the NuGet tool (`dotnet tool install -g JiraCli-Mcp`), the command is `JiraCli`: use it in place of `jira` here, including the `"command"` field in the JSON configs below.
+
+---
+
 ## 🚀 Start MCP Server Manually
 
 ```bash

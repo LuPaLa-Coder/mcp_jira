@@ -10,7 +10,7 @@
 
 ## 🎯 Overview
 
-The jira-cli MCP server exposes 68 MCP tools overall; this guide documents the 30 core tools most useful in Claude Desktop and GitHub Copilot CLI:
+The jira-cli MCP server exposes 69 MCP tools overall; this guide documents the 30 core tools most useful in Claude Desktop and GitHub Copilot CLI:
 
 - **10 Issue Management Tools**: Get, create, update, search, list transitions, transition, comment, worklog, attach, get-worklog
 - **4 Attachment Tools**: List, download single, download recursive, get metadata
