@@ -1,12 +1,17 @@
-# jira-cli (mcp_jira)
+# JiraCli-Mcp
 
 **Hermes Agent** • MIT License  
 **Author**: Paolino Salamone
 
-> Production-ready Jira CLI + MCP server for GitHub Copilot CLI and Claude Desktop.
+> Jira CLI and MCP Server for Jira Cloud and Jira Server / Data Center.
+
+Search, create and update issues, sprints, boards and attachments from the command line, or let AI agents (Claude, GitHub Copilot) do it through the Model Context Protocol. 69 MCP tools.
+
+Available as a NuGet global tool (`JiraCli-Mcp`) and as self-contained binaries on [GitHub Releases](https://github.com/LuPaLa-Coder/mcp_jira/releases/latest).
 
 ## 📚 Quick Links
 
+- **Command reference**: [COMMANDS.md](COMMANDS.md) — all CLI commands and 69 MCP tools
 - **Installation**: [INSTALLATION.md](INSTALLATION.md)
 - **Configuration**: [CONFIGURATION.md](CONFIGURATION.md)
 - **MCP Setup**: [MCP-SETUP.md](MCP-SETUP.md)
@@ -37,7 +42,15 @@
 
 ## 🚀 Quick Start
 
-### 1. Install the binary
+### 1. Install
+
+As a .NET global tool (the installed command is `JiraCli`; the examples below write it as `jira`):
+
+```bash
+dotnet tool install -g JiraCli-Mcp
+```
+
+Or as a self-contained binary:
 
 ```bash
 # Choose your platform: jira-macos-arm64 | jira-linux-x64 | jira-windows-x64.exe
@@ -166,6 +179,7 @@ Use this mode to ask Copilot or Claude to search issues, transition work, inspec
 
 | File | Purpose |
 |------|---------|
+| [COMMANDS.md](COMMANDS.md) | Full CLI and MCP tool reference |
 | [INSTALLATION.md](INSTALLATION.md) | Binary installation and verification |
 | [CONFIGURATION.md](CONFIGURATION.md) | Jira Cloud / Server / Data Center setup |
 | [MCP-SETUP.md](MCP-SETUP.md) | GitHub Copilot CLI and Claude Desktop integration |
