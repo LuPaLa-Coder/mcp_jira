@@ -39,6 +39,31 @@ Output:
 Ready for connections...
 ```
 
+### Restrict the tools an agent can use
+
+By default all 70 tools are exposed. To give an agent read access only (for example for triage or reporting):
+
+```bash
+jira mcp serve --read-only                                # 41 read tools
+jira mcp serve --tools get_issue,search_issues_jql        # only these tools
+jira mcp serve --read-only --tools get_issue,delete_issue # intersection: only get_issue
+```
+
+The same settings are available as the environment variables `JIRA_MCP_READ_ONLY=true` and `JIRA_MCP_TOOLS=a,b`; `--tools` overrides `JIRA_MCP_TOOLS`. Excluded tools are not listed to the client and cannot be called. Writes, attachment downloads (they create files on disk) and the local configuration tools (`jira_context`, `jira_config_list`) are excluded in read-only mode. An unknown tool name, an unknown option or a typo such as `--readonly` stops the server with an error on stderr and exit code 1, so a mistake never leaves every tool enabled.
+
+Example client configuration for a triage agent:
+
+```json
+{
+  "mcpServers": {
+    "jira-triage": {
+      "command": "jira",
+      "args": ["mcp", "serve", "--read-only"]
+    }
+  }
+}
+```
+
 Press `Ctrl+C` to stop.
 
 ---

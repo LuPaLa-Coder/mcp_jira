@@ -5,17 +5,17 @@
 
 > Jira CLI and MCP Server for Jira Cloud and Jira Server / Data Center.
 
-Search, create and update issues, sprints, boards and attachments from the command line, or let AI agents (Claude, GitHub Copilot) do it through the Model Context Protocol. 69 MCP tools.
+Search, create and update issues, sprints, boards and attachments from the command line, or let AI agents (Claude, GitHub Copilot) do it through the Model Context Protocol. 70 MCP tools.
 
 Available as a NuGet global tool (`JiraCli-Mcp`) and as self-contained binaries on [GitHub Releases](https://github.com/LuPaLa-Coder/mcp_jira/releases/latest).
 
 ## 📚 Quick Links
 
-- **Command reference**: [COMMANDS.md](COMMANDS.md) — all CLI commands and 69 MCP tools
+- **Command reference**: [COMMANDS.md](COMMANDS.md) — all CLI commands and 70 MCP tools
 - **Installation**: [INSTALLATION.md](INSTALLATION.md)
 - **Configuration**: [CONFIGURATION.md](CONFIGURATION.md)
 - **MCP Setup**: [MCP-SETUP.md](MCP-SETUP.md)
-- **MCP Services**: [SERVICES.md](SERVICES.md) — 30 core MCP tools documented (69 in total, see COMMANDS.md)
+- **MCP Services**: [SERVICES.md](SERVICES.md) — 30 core MCP tools documented (70 in total, see COMMANDS.md)
 - **Troubleshooting**: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 - **Documentation Manifest**: [MANIFEST.md](MANIFEST.md)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
@@ -95,6 +95,8 @@ jira search --jql "assignee = currentUser()"
 jira mcp serve
 ```
 
+To let an agent read Jira without being able to change anything, use `jira mcp serve --read-only` (41 read tools), or pick tools by name with `--tools get_issue,search_issues_jql`.
+
 Then follow [MCP-SETUP.md](MCP-SETUP.md) to register the server with GitHub Copilot CLI or Claude Desktop.
 
 ---
@@ -111,6 +113,7 @@ jira issue assign PROJ-123 --name jdoe            # Server/DC (username); Cloud:
 jira issue changelog PROJ-123
 jira issue transition PROJ-123 --to "In Progress"
 jira issue comment PROJ-123 --body "Ready for testing"
+jira issue comment-update PROJ-123 10001 --body "Updated text"   # edit an existing comment by ID
 jira issue worklog PROJ-123 --time "2h 30m"
 jira issue attach PROJ-123 --file ./screenshot.png
 ```
@@ -123,6 +126,7 @@ jira issue download-attachment PROJ-123 --id 1003
 jira issue download-all-attachments PROJ-123
 jira search --jql "project = PROJ AND status = Open" --max-results 10
 jira search --jql "project = PROJ" --fields key,summary,attachment,comment
+jira search --jql "project = PROJ" --limit 200 --fields key,summary   # at most 200 issues in total
 ```
 
 ### Project, issue type, and status commands

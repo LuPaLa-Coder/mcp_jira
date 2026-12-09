@@ -7,6 +7,23 @@ All notable changes to the documentation suite are recorded here.
 
 ---
 
+## [1.4.0] - 2026-12-09
+
+Corresponds to the NuGet package `JiraCli-Mcp` 1.0.9.
+
+### Added
+- `search --limit N`: stop after N issues in total, across pages (one JSON object per line). `--max-results` stays the page size.
+- `issue comment-update KEY COMMENT_ID --body "..."` / MCP tool `update_comment`: edit an existing comment (Cloud and Server/DC).
+- MCP read-only mode: `mcp serve --read-only` (41 read tools) and `--tools a,b`, also via `JIRA_MCP_READ_ONLY` and `JIRA_MCP_TOOLS`. Unknown names, unknown options and typos stop the server with exit code 1.
+
+### Fixed
+- `search --fetch-all` returned only the first page on Jira Cloud; it now follows every page on Cloud and on Server/Data Center, and stops with an error if Jira repeats a pagination cursor.
+- `project list` / `get_all_projects` on Jira Cloud returned only the first page of projects; it now returns all of them.
+- Commands exit with code 130 when cancelled, and `search --max-results` rejects non-positive values.
+
+### Changed
+- 70 MCP tools in total.
+
 ## [1.3.1] - 2026-11-14
 
 ### Changed
@@ -83,8 +100,8 @@ All changes in this changelog are attributed to:
 
 **Hermes Agent** • MIT License  
 **Author**: Paolino Salamone  
-**Version**: 1.2.0  
-**Last Updated**: 2026-06-09
+**Version**: 1.4.0  
+**Last Updated**: 2026-12-09
 
 ---
 

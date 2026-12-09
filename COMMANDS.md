@@ -1,6 +1,6 @@
 # jira — Command Reference
 
-> **Version**: 1.0.8 | **Package**: `JiraCli-Mcp` | **MCP Tools**: 69
+> **Version**: 1.0.9 | **Package**: `JiraCli-Mcp` | **MCP Tools**: 70
 
 Dual-mode tool: a **Jira CLI** (`jira`) and an **MCP server** (stdio JSON-RPC 2.0) for AI agents (GitHub Copilot CLI, Claude Desktop).
 
@@ -40,6 +40,7 @@ All commands accept `--site <name>` to select the Jira site. If omitted, the sit
 | `jira issue changelog PROJ-123 [--start-at 0] [--max-results 100]` | Change history of an issue. Server/DC has no changelog endpoint: it is read via `expand=changelog`. |
 | `jira issue transition PROJ-123 --to "In Progress"` | Move an issue to another workflow state. The target can be the transition name or the destination state name. |
 | `jira issue comment PROJ-123 --body "..."` | Add a comment to an issue's Discussion section. |
+| `jira issue comment-update PROJ-123 10001 --body "..."` | Replace the text of an existing comment (issue key + comment ID). Exits with code 1 on 403/404. |
 | `jira issue worklog PROJ-123 --time "2h 30m" [--comment "..."]` | Log time spent on an issue. |
 | `jira issue get-worklog PROJ-123 <worklogId>` | Get a single worklog entry by its ID. |
 | `jira issue attach PROJ-123 --file ./screenshot.png` | Upload a local file as an attachment to an issue. |
@@ -53,7 +54,7 @@ All commands accept `--site <name>` to select the Jira site. If omitted, the sit
 ### Search
 | Command | Description |
 |---|---|
-| `jira search --jql "project = PROJ AND status = Open" [--max-results 50] [--fetch-all] [--fields key,summary,attachment,comment]` | Search issues with JQL (Jira Query Language). `--fields` is passed to Jira (default: Jira's own — all navigable fields on Server/DC, only the id on Cloud). `--fetch-all` retrieves every match across pages instead of stopping at one page. |
+| `jira search --jql "project = PROJ AND status = Open" [--max-results 50] [--fetch-all] [--limit N] [--fields key,summary,attachment,comment]` | Search issues with JQL (Jira Query Language). `--fields` is passed to Jira (default: Jira's own — all navigable fields on Server/DC, only the id on Cloud). `--fetch-all` retrieves every match across pages instead of stopping at one page. `--limit N` stops after N issues in total, across pages, and prints one JSON object per line like `--fetch-all`; it is not the page size (that is `--max-results`) and must be positive. |
 
 ### Projects
 | Command | Description |
@@ -139,7 +140,7 @@ All commands accept `--site <name>` to select the Jira site. If omitted, the sit
 ### MCP Server
 | Command | Description |
 |---|---|
-| `jira mcp serve [--debug]` | Start the MCP server over stdio. All 69 tools become available to your AI agent. `--debug` prints HTTP request/response details to stderr. |
+| `jira mcp serve [--debug] [--read-only] [--tools a,b]` | Start the MCP server over stdio. All 70 tools are available by default. `--debug` prints HTTP request/response details to stderr. `--read-only` exposes only the 41 read tools (writes, attachment downloads and the local config tools are excluded); `--tools` exposes only the listed tools, and combined with `--read-only` keeps the intersection. Same as env vars `JIRA_MCP_READ_ONLY=true` and `JIRA_MCP_TOOLS=a,b`. Unknown names, unknown options and typos stop the server with exit code 1. |
 
 ### Global options
 | Command | Description |
@@ -149,7 +150,7 @@ All commands accept `--site <name>` to select the Jira site. If omitted, the sit
 
 ---
 
-## 🔌 MCP Tools (69 total)
+## 🔌 MCP Tools (70 total)
 
 Use these in Claude Desktop, Copilot, Cursor, or any MCP-compatible agent.
 
@@ -165,6 +166,7 @@ Use these in Claude Desktop, Copilot, Cursor, or any MCP-compatible agent.
 | `get_issue_transitions` | `issueKey` | `site` | List available workflow transitions for an issue. |
 | `transition_issue` | `issueKey`, `transitionName` | `site` | Move an issue to a new workflow state. |
 | `add_comment` | `issueKey`, `body` | `site` | Add a comment to an issue. |
+| `update_comment` | `issueKey`, `commentId`, `body` | `site` | Replace the text of an existing comment (not a read tool: hidden by `--read-only`). |
 | `get_comments` | `issueKey` | `site` | Get all comments of an issue. |
 | `add_watcher` | `issueKey`, `accountId` | `site` | Add a watcher to an issue. |
 | `remove_watcher` | `issueKey`, `accountId` | `site` | Remove a watcher from an issue. |
@@ -274,7 +276,7 @@ Use these in Claude Desktop, Copilot, Cursor, or any MCP-compatible agent.
 - **Attachments + Jira Server 2FA**: downloading attachments from Jira Server protected by 2FA may require a browser session cookie. Configure it with `jira config set-session-cookie --site NAME --cookie <JSESSIONID>`. See `docs/download-allegati-2fa.md`.
 - **`--debug`**: prints full HTTP request/response details to **stderr**, so stdout is never corrupted — safe to use even while the MCP server is running.
 - **`download_all_attachments`**: attaches of the parent issue go in the root output directory; each sub-task's attachments are saved in a sub-folder named by the sub-task key.
-- **`--fetch-all`**: without it, search results stop at the first page (`--max-results`, default 50). With it, all matching issues are retrieved across pages.
+- **`--fetch-all`**: without it, search results stop at the first page (`--max-results`, default 50). With it, all matching issues are retrieved across pages. **`--limit N`** caps the total number of issues (e.g. `jira search --jql "project = PROJ" --limit 200 --fields key,summary > issues.jsonl`); Jira is never asked for a page larger than the remaining need.
 - **API tokens**: Jira Cloud uses API tokens from https://id.atlassian.com/manage-profile/security/api-tokens; Jira Server/DC uses Personal Access Tokens created in the Jira profile. Keep them out of source control — they live only in `~/.config/jira-cli/config.json`.
 - **Complete output**: read commands/tools return every non-empty property sent by Jira (e.g. `self`, `avatarUrls`, `timeZone`, `statusCategory`, `iconUrl`), not only the typed fields; null/empty values (`null`, `""`, `[]`, `{}`) are omitted.
 - **Server/DC endpoint mapping** (API v2): `filter list` → `/filter/favourite`; `user get`/`user groups` → `/user?username=` (+`expand=groups`); `issuetype list --project` → `issueTypes` of `/project/{id}`; webhooks → `rest/webhooks/1.0/webhook` (id derived from `self`). `project features` and `field contexts` are Cloud-only.
